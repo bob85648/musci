@@ -6,8 +6,11 @@ urlpatterns = [
     path("login/", views.login, name="login"),
     path("register/", views.register, name="register"),
     path("logout/", views.logout, name="logout"),
-    # path("item/", views.item, name="item"),
     path("all_music/", views.all_music, name="all_music"),
+    path("all_music/img_url", views.get_music_images, name='music_images'),
+    # 添加以下两行（只保留一次）
+    path("most_mark/img_url", views.get_music_images, name='most_mark_images'),
+    path("most_view/img_url", views.get_music_images, name='most_view_images'),
     path("music/<int:music_id>/", views.music, name="music"),
     path("score/<int:music_id>/", views.score, name="score"),
     path("comment/<int:music_id>/", views.commen, name="comment"),

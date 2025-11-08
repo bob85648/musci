@@ -12,7 +12,7 @@ from user.models import *
 
 # 随机生成username
 def random_user_name(length=5):
-    return ''.join(random.choices(strs, k=length))
+    return ''.join(random.sample(strs, length))
 
 
 def random_phone():

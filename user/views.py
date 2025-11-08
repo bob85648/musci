@@ -12,10 +12,35 @@ from rest_framework.renderers import JSONRenderer
 from cache_keys import USER_CACHE, ITEM_CACHE
 from recommend_musics import recommend_by_user_id, recommend_by_item_id
 from .forms import *
+from django.http import JsonResponse
+from .models import Music
+from django.core.paginator import Paginator
+from django.db.models import Q, Avg, Count
+from django.shortcuts import render, redirect, reverse
 
 logger = logging.getLogger()
 logger.setLevel(level=0)
 
+# 确保函数放在正确的位置，比如在import语句后，login_in装饰器前
+from django.http import JsonResponse
+from .models import Music
+
+# 在导入语句后添加这个函数（替换原有的get_music_images函数）
+def get_music_images(request):
+    # 根据请求路径确定要获取的音乐类型
+    path = request.path
+    
+    if 'most_mark' in path:
+        # 获取收藏最多的音乐图片
+        images = Music.objects.annotate(collect_count=Count('collect')).order_by('-collect_count').values_list('pic', flat=True)[:50]
+    elif 'most_view' in path:
+        # 获取浏览量最多的音乐图片
+        images = Music.objects.order_by('-num').values_list('pic', flat=True)[:50]
+    else:
+        # 默认获取所有音乐的图片URL
+        images = Music.objects.values_list('pic', flat=True)[:50]  # 限制获取数量避免性能问题
+    
+    return JsonResponse({'images': list(images)})
 
 def login_in(func):  # 验证用户是否登录
     @wraps(func)

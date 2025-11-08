@@ -1,0 +1,151 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    padding: 0;
+    margin: 0;
+}
+
+h1 {
+    color: #3366cc;
+    text-align: center;
+}
+
+.container-fluid {
+    padding: 20px;
+}
+
+/* 修改顶部导航栏样式 */
+.navbar {
+    margin-bottom: 0;
+    background-color: white; /* 白色背景 */
+    border: none; /* 去掉边框 */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* 添加轻微阴影 */
+}
+
+.navbar-brand {
+    color: #333 !important; /* 深灰色文字 */
+    font-weight: bold;
+    text-align: center;
+    width: 100%; /* 占据整个宽度 */
+    position: relative;
+}
+
+.navbar-header {
+    text-align: center;
+    width: 100%;
+}
+
+.navbar-toggle {
+    border: 1px solid #ddd;
+}
+
+.navbar-toggle .icon-bar {
+    background-color: #888;
+}
+
+/* 侧边栏样式 */
+.sidebar {
+    background-color: #f5f5f5;
+    border-right: 1px solid #eee;
+    min-height: calc(100vh - 50px);
+    padding-top: 20px;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 50px;
+}
+
+.nav-sidebar {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.nav-sidebar > li {
+    margin-bottom: 2px;
+    width: 100%;
+}
+
+.nav-sidebar > li > a {
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    display: block;
+    border-radius: 0;
+    transition: all 0.3s;
+}
+
+.nav-sidebar > li > a:hover {
+    background-color: #e7e7e7;
+    color: #23527c;
+}
+
+.nav-sidebar > li.active > a,
+.nav-sidebar > li.active > a:hover {
+    background-color: #337ab7;
+    color: white;
+}
+
+.personal-info {
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 10px;
+}
+
+.personal-info > a {
+    color: #777 !important;
+}
+
+.main {
+    padding: 20px;
+    margin-top: 50px;
+}
+
+.music-image {
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.table {
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.form-control {
+    margin-bottom: 10px;
+}
+
+.btn {
+    margin-right: 5px;
+}
+
+.navbar-form {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.pagination {
+    margin: 20px 0;
+    text-align: center;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .sidebar {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding-top: 10px;
+        margin-top: 0;
+    }
+    
+    .main {
+        padding: 10px;
+        margin-top: 0;
+    }
+    
+    .navbar-brand {
+        font-size: 16px;
+    }
+}

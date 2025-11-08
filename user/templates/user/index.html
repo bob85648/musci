@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>音乐推荐系统</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>音乐推荐系统</h1>
+    <div id="music-list">加载中...</div>
+
+    <script>
+        fetch('/all_music/img_url')
+            .then(response => response.json())
+            .then(data => {
+                let html = "<h2>全部音乐：</h2>";
+                data.images.forEach(img => {
+                    html += `<p>${img}</p>`;
+                });
+                document.getElementById('music-list').innerHTML = html;
+            })
+            .catch(err => console.error(err));
+    </script>
+</body>
+</html>
