@@ -310,7 +310,8 @@ def most_view(request):
 
 def latest_music(request):
     page_number = request.GET.get("page", 1)
-    musics = musics_paginator(Music.objects.order_by("-id")[:10], page_number)
+    # 使用created_at字段按时间倒序排列，获取最新的10首歌曲
+    musics = musics_paginator(Music.objects.order_by("-created_at")[:10], page_number)
     return render(request, "user/item.html", {"musics": musics, "title": "最新歌曲"})
 
 

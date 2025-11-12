@@ -1,4 +1,4 @@
-#!e:\rjgc\gitde\music_recommend\venv\scripts\python.exe
+#!E:\rjgc\gitde\music_recommend\venv\Scripts\python.exe
 from django.core import management
 
 if __name__ == "__main__":

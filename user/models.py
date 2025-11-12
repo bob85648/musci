@@ -1,5 +1,6 @@
 from django.db import models
 from django.db.models import Avg
+from django.utils import timezone
 
 
 class User(models.Model):
@@ -40,6 +41,8 @@ class Music(models.Model):
     lyric = models.TextField(verbose_name="歌词")
     num = models.IntegerField(verbose_name="浏览量", default=0)
     pic = models.URLField(verbose_name="封面图片", max_length=256)
+    # 添加创建时间字段，并提供默认值
+    created_at = models.DateTimeField(verbose_name="创建时间", default=timezone.now)
 
     class Meta:
         verbose_name = "歌曲"

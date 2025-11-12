@@ -1,4 +1,4 @@
-#!e:\rjgc\gitde\music_recommend\venv\scripts\python.exe
+#!E:\rjgc\gitde\music_recommend\venv\Scripts\python.exe
 
 import datetime
 import os
